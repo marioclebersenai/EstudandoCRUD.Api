@@ -21,5 +21,45 @@ namespace EstudandoCRUD.Api.Controllers
         {
             return await _context.Departamentos.ToListAsync();
         }
+
+        [HttpPost]
+        public async Task<IActionResult> PostDepartamento(Departamento departamento)
+        {
+            _context.Departamentos.Add(departamento);
+            await _context.SaveChangesAsync();
+
+            return Ok("Departamento criado com sucesso");
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> AlterarDepartamento(int id, Departamento departamento)
+        {
+            if (id != departamento.Id)
+            {
+                return BadRequest();
+            }
+
+            _context.Entry(departamento).State = EntityState.Modified;
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteDepartamento(int id)
+        {
+            var departamento = await _context.Departamentos.FindAsync(id);
+
+            if (departamento == null)
+            {
+                return NotFound();
+            }
+
+            _context.Departamentos.Remove(departamento);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+        
     }
 }
